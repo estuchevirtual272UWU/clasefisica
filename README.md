@@ -124,6 +124,22 @@ Pasos:
 > Codespaces requiere internet y una cuenta de GitHub (usa minutos gratuitos del plan personal). La página en sí sigue siendo 100 % offline: también puedes descargar el ZIP del repositorio (*Code → Download ZIP*) y hacer doble clic en `index.html`.
 3. Para probar: abre `pruebas.html` con doble clic. Todas las pruebas deben mostrar ✔.
 
+### 7.2 Ver en el celular
+
+La página ya es **responsive** (se adapta al ancho del teléfono) y trae `theme-color`, `manifest.webmanifest` e `icon.svg`, así que se puede «instalar» en la pantalla de inicio (Chrome Android: menú ⋮ → «Añadir a pantalla de inicio»; Safari iOS: Compartir → «Añadir a inicio»).
+
+Para un **enlace público** que funcione en cualquier celular sin Codespaces, activa **GitHub Pages**:
+
+1. Con la GitHub CLI:
+   ```bash
+   gh api repos/estuchevirtual272UWU/clasefisica/pages -X POST \
+     -f "source[branch]=arena/59e25e04-clasefisica" -f "source[path]=/"
+   ```
+   (o en GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → rama `arena/59e25e04-clasefisica`, carpeta `/ (root)` → Save**)
+2. En ~1 minuto la app quedará en: `https://estuchevirtual272UWU.github.io/clasefisica/`
+
+> Si prefieres no publicarla, desde el celular también puedes usar el **codespace**: en la pestaña **Ports** del codespace, puerto **8000 → Open in Browser** y cambia la visibilidad del puerto a *Public* cuando el teléfono no inicie sesión en GitHub.
+
 ### Estructura de archivos
 
 ```
@@ -133,8 +149,10 @@ clasefisica/
 ├── app.js                    # Datos, núcleo de conversión (puro y testeable) e interfaz (DOM)
 ├── pruebas.html              # Batería de casos de prueba con ✔ / ✘ (corre en el navegador)
 ├── README.md                 # Este documento
-└── .devcontainer/
-    └── devcontainer.json     # Entorno de GitHub Codespaces (puerto 8000 + vista previa)
+├── icon.svg                  # Ícono de la app (favicon / pantalla de inicio)
+├── manifest.webmanifest      # Manifest PWA: nombre, colores e ícono («Añadir a pantalla de inicio»)
+├── .devcontainer/
+│   └── devcontainer.json     # Entorno de GitHub Codespaces (puerto 8000 + vista previa)
 ```
 
 ## 8. Tabla de magnitudes, unidades y factores (a la unidad base del SI)
@@ -166,6 +184,11 @@ clasefisica/
 | | | segundo (s) | 1 |
 | | | minuto (min) | 60 |
 | | | hora (h) | 3600 |
+| | | día (d) | 86400 |
+| | | mes (30 días) | 2592000 |
+| | | año (365 días) | 31536000 |
+
+> **Tiempo simplificado** (decisión para la asignatura): `d` = día de 86 400 s exactos · `mes` = 30 días exactos (2 592 000 s) · `año` = 365 días exactos (31 536 000 s). No corresponde al año astronómico ni al promedio del calendario; es el criterio simple que pidió la actividad.
 | **Temperatura** | Celsius (°C) | grado Celsius (°C) | *(caso especial, ver §4.2)* |
 | | | grado Fahrenheit (°F) | *(caso especial, ver §4.2)* |
 | | | kelvin (K) | *(caso especial, ver §4.2)* |
@@ -194,10 +217,18 @@ clasefisica/
 | 16 | 32 °F → °C | `0 °C` |
 | 17 | 0 K → °C | `-273,15 °C` |
 | 18 | 300 K → °F | `80,33 °F` |
+| 19 | 1 d → h | `24 h` |
+| 20 | 1 mes → h | `720 h` |
+| 21 | 1 año → h | `8760 h` |
+| 22 | 90 d → mes | `3 mes` |
+| 23 | 1 año → d | `365 d` |
+| 24 | 1 mes → s | `2592000 s` |
 | — | Entradas inválidas: `abc`, vacío, `-5 m`, `-300 °C`, `1e20`, `Infinity`, `m → kg` | **Rechazadas** con mensaje claro |
 | — | Casos límite: cero absoluto exacto, misma unidad origen/destino | Funcionan correctamente |
 
 ## 10. Diagrama de flujo del algoritmo
+
+> **Diagrama de toda la página en la app**: además de este Mermaid, la aplicación incluye el flujo completo **visible y escalable** (SVG inline) justo debajo del formulario: mapa de la página (encabezado, formulario, historial, fórmulas y pie) y pasos de interacción desde INICIO hasta FIN, escalado automáticamente para celulares y computadores. Ver «Diagrama de flujo de la página» en `index.html`.
 
 ```mermaid
 flowchart TD
@@ -242,6 +273,9 @@ flowchart TD
 - **Nueva conversión**: limpia valor, unidades y mensajes (la magnitud vuelve a la primera opción) y devuelve el foco al campo «Valor»; **no** borra el historial ni recarga la página.
 - **Temperatura**: siempre se convierte pasando por °C; nunca se aplican factores multiplicativos. Se valida contra el cero absoluto en la **unidad de entrada** (−273,15 °C / −459,67 °F / 0 K).
 - **Símbolos**: `mm²`, `cm³`, `°C`, `°F`, `m³` usan Unicode directamente (archivos en UTF-8).
+- **Tiempo con día, mes y año**: se agregaron `d` (86 400 s), `mes` (30 días = 2 592 000 s) y `año` (365 días = 31 536 000 s), todos con factores **exactos y simplificados** documentados en el README (se evita la ambigüedad del año astronómico 365,25 d y del mes promedio 30,44 d).
+- **Diagrama de toda la página**: SVG inline en `index.html` (sin internet, escalable, accesible con `role="img"`), además del Mermaid en el README.
+- **Vista celular / PWA**: `manifest.webmanifest` + `icon.svg` + `theme-color` permiten «Añadir a pantalla de inicio»; no se requieren PNG (se usa un SVG escalable). GitHub Pages queda documentado en §7.2 para enlace público.
 - **Red de seguridad**: toda la lógica de conversión está envuelta en `try/catch`; ningún error queda sin controlar y la interfaz nunca se rompe.
 
 ---
