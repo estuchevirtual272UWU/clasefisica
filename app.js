@@ -77,11 +77,17 @@ const MAGNITUDES = {
     base: 'segundo (s)',
     admiteNegativos: false,
     esTemperatura: false,
+    // Nota (documentado en README): d = día de 86 400 s exactos;
+    // mes = 30 días exactos (2 592 000 s); año = 365 días exactos (31 536 000 s).
+    // Son valores simplificados para la asignatura, no el año astronómico.
     unidades: [
       { id: 'ms',  nombre: 'milisegundo', simbolo: 'ms',  factor: 0.001 },
       { id: 's',   nombre: 'segundo',     simbolo: 's',   factor: 1 },
       { id: 'min', nombre: 'minuto',      simbolo: 'min', factor: 60 },
       { id: 'h',   nombre: 'hora',        simbolo: 'h',   factor: 3600 },
+      { id: 'd',   nombre: 'día', simbolo: 'd',   factor: 86400 },
+      { id: 'mes', nombre: 'mes', simbolo: 'mes', factor: 2592000 },
+      { id: 'ano', nombre: 'año', simbolo: 'año', factor: 31536000 },
     ],
   },
   temperatura: {

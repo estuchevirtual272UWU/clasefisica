@@ -128,6 +128,14 @@
       { mag: 'longitud',    valor: 'Infinity', origen: 'm', destino: 'cm', esperaError: 'Infinity no permitido' },
       { mag: 'masa',        valor: '1',    origen: 'm', destino: 'kg', esperaError: 'unidad ajena a la magnitud' },
 
+      { seccion: 'Tiempo con días, meses y años (factores simplificados: d = 86400 s, mes = 2592000 s, año = 31536000 s)' },
+      { mag: 'tiempo',      valor: '1',   origen: 'd',   destino: 'h',   esperado: '1 d = 24 h' },
+      { mag: 'tiempo',      valor: '1',   origen: 'mes', destino: 'h',   esperado: '1 mes = 720 h' },
+      { mag: 'tiempo',      valor: '1',   origen: 'ano', destino: 'h',   esperado: '1 año = 8760 h' },
+      { mag: 'tiempo',      valor: '90',  origen: 'd',   destino: 'mes', esperado: '90 d = 3 mes' },
+      { mag: 'tiempo',      valor: '1',   origen: 'ano', destino: 'd',   esperado: '1 año = 365 d' },
+      { mag: 'tiempo',      valor: '1',   origen: 'mes', destino: 's',   esperado: '1 mes = 2592000 s' },
+
       { seccion: 'Casos límite y extras (deben funcionar)' },
       { mag: 'temperatura', valor: '0',       origen: 'K', destino: 'C', esperado: '0 K = -273,15 °C' },
       { mag: 'temperatura', valor: '-273,15', origen: 'C', destino: 'K', esperado: '-273,15 °C = 0 K' },
