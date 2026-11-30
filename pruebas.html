@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Casos de prueba automáticos del Convertidor de Unidades Físicas: ejecuta las conversiones del enunciado y muestra ✔ / ✘ por cada una.">
+  <title>Pruebas del Convertidor · Física aplicada al ADSO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Cpath d='M18 34 L28 44 L48 20' fill='none' stroke='%23fbbf24' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos propios de la tabla de resultados de pruebas */
+    .resumen {
+      margin: 0 0 1.25rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+    }
+    .resumen.ok    { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .resumen.fallo { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .tabla-envoltorio { overflow-x: auto; }
+    table.tabla-pruebas {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .tabla-pruebas th, .tabla-pruebas td {
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tabla-pruebas thead th {
+      background: #0f172a;
+      color: #f8fafc;
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+    }
+    .tabla-pruebas tbody tr:nth-child(even) { background: #f8fafc; }
+    .tabla-pruebas code {
+      background: #eef2f7;
+      border-radius: 6px;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .estado { font-weight: 900; text-align: center; font-size: 1.05rem; white-space: nowrap; }
+    .estado.ok    { color: #047857; }
+    .estado.fallo { color: #b91c1c; }
+    .nota-seccion td {
+      background: #fefce8;
+      color: #713f12;
+      font-weight: 700;
+      border-bottom: 1px solid #fde68a;
+    }
+    .btn-volver { display: inline-block; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <div class="encabezado-texto">
+        <h1>Casos de prueba</h1>
+        <p>Convertidor de Unidades Físicas · Física aplicada al ADSO</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor" style="padding-block: 1.75rem;">
+    <section class="tarjeta" aria-labelledby="titulo-pruebas">
+      <h2 id="titulo-pruebas">Resultados de las pruebas automáticas</h2>
+      <div id="resumen" class="resumen" role="status" aria-live="polite">Ejecutando pruebas…</div>
+      <div class="tabla-envoltorio">
+        <table class="tabla-pruebas">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Magnitud</th>
+              <th scope="col">Entrada</th>
+              <th scope="col">Esperado</th>
+              <th scope="col">Obtenido</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoPruebas"></tbody>
+        </table>
+      </div>
+      <a class="btn btn-primario btn-volver" href="index.html">← Volver al convertidor</a>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    /* ============================================================
+       CASOS DE PRUEBA (los exigidos por la actividad, más extras)
+       - esperado: texto exacto que debe mostrar el convertidor
+       - esperaError: la conversión DEBE ser rechazada con un mensaje
+       ============================================================ */
+    const CASOS = [
+      { seccion: 'Conversiones del enunciado (deben pasar exactamente)' },
+      { mag: 'tiempo',      valor: '1',   origen: 'h',   destino: 's',   esperado: '1 h = 3600 s' },
+      { mag: 'tiempo',      valor: '2,5', origen: 'h',   destino: 'min', esperado: '2,5 h = 150 min' },
+      { mag: 'tiempo',      valor: '90',  origen: 'min', destino: 'h',   esperado: '90 min = 1,5 h' },
+      { mag: 'longitud',    valor: '1',   origen: 'km',  destino: 'm',   esperado: '1 km = 1000 m' },
+      { mag: 'longitud',    valor: '1',   origen: 'm',   destino: 'cm',  esperado: '1 m = 100 cm' },
+      { mag: 'longitud',    valor: '10',  origen: 'ft',  destino: 'cm',  esperado: '10 ft = 304,8 cm' },
+      { mag: 'longitud',    valor: '1',   origen: 'in',  destino: 'cm',  esperado: '1 in = 2,54 cm' },
+      { mag: 'area',        valor: '5',   origen: 'm2',  destino: 'cm2', esperado: '5 m² = 50000 cm²' },
+      { mag: 'area',        valor: '1',   origen: 'ft2', destino: 'cm2', esperado: '1 ft² = 929,0304 cm²' },
+      { mag: 'volumen',     valor: '1',   origen: 'm3',  destino: 'L',   esperado: '1 m³ = 1000 L' },
+      { mag: 'volumen',     valor: '1',   origen: 'gal', destino: 'L',   esperado: '1 gal = 3,785412 L' },
+      { mag: 'masa',        valor: '1',   origen: 'kg',  destino: 'g',   esperado: '1 kg = 1000 g' },
+      { mag: 'masa',        valor: '1',   origen: 'lb',  destino: 'g',   esperado: '1 lb = 453,59237 g' },
+      { mag: 'temperatura', valor: '100', origen: 'C',   destino: 'F',   esperado: '100 °C = 212 °F' },
+      { mag: 'temperatura', valor: '100', origen: 'C',   destino: 'K',   esperado: '100 °C = 373,15 K' },
+      { mag: 'temperatura', valor: '32',  origen: 'F',   destino: 'C',   esperado: '32 °F = 0 °C' },
+      { mag: 'temperatura', valor: '0',   origen: 'K',   destino: 'C',   esperado: '0 K = -273,15 °C' },
+      { mag: 'temperatura', valor: '300', origen: 'K',   destino: 'F',   esperado: '300 K = 80,33 °F' },
+
+      { seccion: 'Entradas inválidas (deben ser RECHAZADAS)' },
+      { mag: 'longitud',    valor: 'abc',  origen: 'm', destino: 'cm', esperaError: 'no numérico (letras)' },
+      { mag: 'longitud',    valor: '',     origen: 'm', destino: 'cm', esperaError: 'campo vacío' },
+      { mag: 'longitud',    valor: '-5',   origen: 'm', destino: 'cm', esperaError: 'negativo no permitido' },
+      { mag: 'temperatura', valor: '-300', origen: 'C', destino: 'F',  esperaError: 'bajo el cero absoluto' },
+      { mag: 'longitud',    valor: '1e20', origen: 'm', destino: 'cm', esperaError: 'fuera de rango (1e15)' },
+      { mag: 'longitud',    valor: 'Infinity', origen: 'm', destino: 'cm', esperaError: 'Infinity no permitido' },
+      { mag: 'masa',        valor: '1',    origen: 'm', destino: 'kg', esperaError: 'unidad ajena a la magnitud' },
+
+      { seccion: 'Tiempo con días, meses y años (factores simplificados: d = 86400 s, mes = 2592000 s, año = 31536000 s)' },
+      { mag: 'tiempo',      valor: '1',   origen: 'd',   destino: 'h',   esperado: '1 d = 24 h' },
+      { mag: 'tiempo',      valor: '1',   origen: 'mes', destino: 'h',   esperado: '1 mes = 720 h' },
+      { mag: 'tiempo',      valor: '1',   origen: 'ano', destino: 'h',   esperado: '1 año = 8760 h' },
+      { mag: 'tiempo',      valor: '90',  origen: 'd',   destino: 'mes', esperado: '90 d = 3 mes' },
+      { mag: 'tiempo',      valor: '1',   origen: 'ano', destino: 'd',   esperado: '1 año = 365 d' },
+      { mag: 'tiempo',      valor: '1',   origen: 'mes', destino: 's',   esperado: '1 mes = 2592000 s' },
+
+      { seccion: 'Casos límite y extras (deben funcionar)' },
+      { mag: 'temperatura', valor: '0',       origen: 'K', destino: 'C', esperado: '0 K = -273,15 °C' },
+      { mag: 'temperatura', valor: '-273,15', origen: 'C', destino: 'K', esperado: '-273,15 °C = 0 K' },
+      { mag: 'temperatura', valor: '-459,67', origen: 'F', destino: 'C', esperado: '-459,67 °F = -273,15 °C' },
+      { mag: 'longitud',    valor: '2,5',     origen: 'm', destino: 'm', esperado: '2,5 m = 2,5 m' },
+      { mag: 'tiempo',      valor: '0,1',     origen: 's', destino: 'ms', esperado: '0,1 s = 100 ms' },
+      { mag: 'temperatura', valor: '25',      origen: 'C', destino: 'C', esperado: '25 °C = 25 °C' },
+      { mag: 'volumen',     valor: '1',       origen: 'L', destino: 'mL', esperado: '1 L = 1000 mL' },
+      { mag: 'masa',        valor: '1',       origen: 'g', destino: 'mg', esperado: '1 g = 1000 mg' },
+    ];
+
+    /** Ejecuta todos los casos y pinta la tabla + el resumen. */
+    function ejecutarPruebas() {
+      const cuerpo = document.getElementById('cuerpoPruebas');
+      const resumen = document.getElementById('resumen');
+      let total = 0;
+      let pasaron = 0;
+      let numero = 0;
+
+      CASOS.forEach((caso) => {
+        // Fila separadora de sección (no cuenta como prueba)
+        if (caso.seccion) {
+          const fila = document.createElement('tr');
+          fila.className = 'nota-seccion';
+          const celda = document.createElement('td');
+          celda.colSpan = 6;
+          celda.textContent = caso.seccion;
+          fila.appendChild(celda);
+          cuerpo.appendChild(fila);
+          return;
+        }
+
+        numero += 1;
+        total += 1;
+
+        const res = realizarConversion(caso.mag, caso.valor, caso.origen, caso.destino);
+        let pasa;
+        let obtenido;
+        let esperadoTexto;
+
+        if (caso.esperaError) {
+          // Debe rechazarse con un mensaje de error claro
+          pasa = !res.ok && typeof res.error === 'string' && res.error.length > 0;
+          obtenido = res.ok ? 'SE ACEPTÓ (no debería)' : 'ERROR → ' + res.error;
+          esperadoTexto = 'Rechazo: ' + caso.esperaError;
+        } else {
+          // Debe coincidir EXACTAMENTE con el texto esperado
+          pasa = res.ok && res.texto === caso.esperado;
+          obtenido = res.ok ? res.texto : 'ERROR → ' + res.error;
+          esperadoTexto = caso.esperado;
+        }
+        if (pasa) pasaron += 1;
+
+        const fila = document.createElement('tr');
+        fila.innerHTML =
+          '<td>' + numero + '</td>' +
+          '<td>' + caso.mag + '</td>' +
+          '<td><code></code></td>' +
+          '<td><code class="esperado"></code></td>' +
+          '<td><code class="obtenido"></code></td>' +
+          '<td class="estado ' + (pasa ? 'ok' : 'fallo') + '">' + (pasa ? '✔' : '✘') + '</td>';
+        fila.querySelector('td:nth-child(3) code').textContent =
+          (caso.valor === '' ? '(vacío)' : caso.valor) + '  [' + caso.origen + ' → ' + caso.destino + ']';
+        fila.querySelector('.esperado').textContent = esperadoTexto;
+        fila.querySelector('.obtenido').textContent = obtenido;
+        cuerpo.appendChild(fila);
+      });
+
+      const todasOk = pasaron === total;
+      resumen.textContent = 'Resultado: ' + pasaron + ' de ' + total + ' pruebas pasaron ' + (todasOk ? '✔' : '✘ ¡Revisar!');
+      resumen.classList.add(todasOk ? 'ok' : 'fallo');
+      document.title = (todasOk ? '✔ ' : '✘ ') + pasaron + '/' + total + ' pruebas · Convertidor ADSO';
+    }
+
+    ejecutarPruebas();
+  </script>
+</body>
+</html>
