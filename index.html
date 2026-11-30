@@ -4,8 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Convertidor de unidades físicas para la actividad «Física aplicada al ADSO»: convierte entre longitud, área, volumen, masa, tiempo y temperatura desde el navegador, sin conexión a internet.">
+  <meta name="theme-color" content="#f59e0b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Convertidor ADSO">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Convertidor de Unidades Físicas · Física aplicada al ADSO</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Cpath d='M14 42 L42 14 L50 22 L22 50 Z' fill='%23fbbf24'/%3E%3Cpath d='M24 40 L27.5 43.5 M30 34 L33.5 37.5 M36 28 L39.5 31.5 M42 22 L45.5 25.5' stroke='%231e293b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -112,6 +119,133 @@
     </aside>
   </main>
 
+  <!-- ===== Diagrama de flujo de toda la página ===== -->
+  <section class="contenedor bloque-diagrama" aria-labelledby="titulo-diagrama">
+    <div class="tarjeta">
+      <h2 id="titulo-diagrama">Diagrama de flujo de la página</h2>
+      <p class="diagrama-intro">Recorrido completo de la aplicación, desde que se abre hasta que finaliza: encabezado, formulario (magnitud → valor → unidades), validación, cálculo, resultado con historial y nueva conversión. El mismo diagrama, como texto Mermaid, está en el README.</p>
+
+      <svg class="diagrama-flujo" viewBox="0 0 920 1290" role="img" aria-labelledby="diagramaTitulo">
+        <title id="diagramaTitulo">Diagrama de flujo: mapa de la página (encabezado, formulario, historial, fórmulas y pie) y pasos de interacción desde el inicio hasta el fin</title>
+        <defs>
+          <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+          </marker>
+          <marker id="flechaGris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+          </marker>
+        </defs>
+
+        <!-- Mapa de la página -->
+        <text x="460" y="16" class="dg-etiqueta" text-anchor="middle">MAPA DE LA PÁGINA</text>
+        <g class="dg-chip">
+          <rect x="30"  y="26" width="160" height="40" rx="20"/><text x="110" y="51" text-anchor="middle">Encabezado</text>
+          <rect x="205" y="26" width="160" height="40" rx="20"/><text x="285" y="51" text-anchor="middle">Formulario</text>
+          <rect x="380" y="26" width="160" height="40" rx="20"/><text x="460" y="51" text-anchor="middle">Historial</text>
+          <rect x="555" y="26" width="160" height="40" rx="20"/><text x="635" y="51" text-anchor="middle">Fórmulas</text>
+          <rect x="730" y="26" width="160" height="40" rx="20"/><text x="810" y="51" text-anchor="middle">Pie</text>
+        </g>
+        <line x1="40" y1="84" x2="880" y2="84" class="dg-divider"/>
+
+        <!-- INICIO -->
+        <rect x="300" y="100" width="260" height="44" rx="22" class="dg-pill"/>
+        <text x="430" y="127" text-anchor="middle" class="dg-pill-texto">INICIO · index.html</text>
+        <line x1="430" y1="144" x2="430" y2="180" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 1 · Encabezado -->
+        <rect x="170" y="184" width="520" height="52" rx="10" class="dg-nodo"/>
+        <text x="430" y="205" text-anchor="middle" class="dg-tag">1 · ENCABEZADO</text>
+        <text x="430" y="223" text-anchor="middle" class="dg-texto">Logo y título del convertidor</text>
+        <line x1="430" y1="236" x2="430" y2="272" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 2 · Magnitud -->
+        <rect x="170" y="276" width="520" height="52" rx="10" class="dg-nodo"/>
+        <text x="430" y="297" text-anchor="middle" class="dg-tag">2 · FORMULARIO · MAGNITUD</text>
+        <text x="430" y="315" text-anchor="middle" class="dg-texto">Elegir magnitud: se repueblan las unidades</text>
+        <line x1="430" y1="328" x2="430" y2="364" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 3 · Valor -->
+        <rect x="170" y="368" width="520" height="52" rx="10" class="dg-nodo"/>
+        <text x="430" y="389" text-anchor="middle" class="dg-tag">3 · VALOR</text>
+        <text x="430" y="407" text-anchor="middle" class="dg-texto">Ingresar número con coma o punto decimal</text>
+        <line x1="430" y1="420" x2="430" y2="456" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 4 · Unidades -->
+        <rect x="170" y="460" width="520" height="52" rx="10" class="dg-nodo"/>
+        <text x="430" y="481" text-anchor="middle" class="dg-tag">4 · UNIDADES</text>
+        <text x="430" y="499" text-anchor="middle" class="dg-texto">Origen y destino (o «Intercambiar unidades»)</text>
+        <line x1="430" y1="512" x2="430" y2="548" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 5 · Convertir -->
+        <rect x="170" y="552" width="520" height="52" rx="10" class="dg-nodo"/>
+        <text x="430" y="573" text-anchor="middle" class="dg-tag">5 · ACCIÓN</text>
+        <text x="430" y="591" text-anchor="middle" class="dg-texto">Pulsar «Convertir» o tecla Enter</text>
+        <line x1="430" y1="604" x2="430" y2="640" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 6 · Decisión: ¿válido? -->
+        <polygon points="430,644 585,714 430,784 275,714" class="dg-decision"/>
+        <text x="430" y="706" text-anchor="middle" class="dg-texto">¿magnitud, valor</text>
+        <text x="430" y="726" text-anchor="middle" class="dg-texto">y unidades válidos?</text>
+
+        <!-- Rama No → error -->
+        <line x1="585" y1="714" x2="622" y2="714" class="dg-flecha" marker-end="url(#flecha)"/>
+        <text x="603" y="702" text-anchor="middle" class="dg-no">No</text>
+        <rect x="625" y="666" width="275" height="96" rx="10" class="dg-error"/>
+        <text x="762" y="694" text-anchor="middle" class="dg-error-titulo">Mensaje de error en español</text>
+        <text x="762" y="718" text-anchor="middle" class="dg-error-texto">(role=alert, nunca alert())</text>
+        <text x="762" y="740" text-anchor="middle" class="dg-error-texto">el formulario queda intacto</text>
+
+        <!-- Rama Sí ↓ -->
+        <line x1="430" y1="784" x2="430" y2="820" class="dg-flecha" marker-end="url(#flecha)"/>
+        <text x="446" y="806" class="dg-si">Sí</text>
+
+        <!-- 7 · Cálculo -->
+        <rect x="170" y="824" width="520" height="72" rx="10" class="dg-nodo"/>
+        <text x="430" y="847" text-anchor="middle" class="dg-tag">6 · CÁLCULO</text>
+        <text x="430" y="867" text-anchor="middle" class="dg-texto">Lineales: valor × factor origen ÷ factor destino</text>
+        <text x="430" y="886" text-anchor="middle" class="dg-texto-suave">Temperatura: pasa por °C (sin factores)</text>
+        <line x1="430" y1="896" x2="430" y2="932" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 8 · Resultado + historial -->
+        <rect x="170" y="936" width="520" height="72" rx="10" class="dg-nodo"/>
+        <text x="430" y="959" text-anchor="middle" class="dg-tag">7 · RESULTADO E HISTORIAL</text>
+        <text x="430" y="979" text-anchor="middle" class="dg-texto">Muestra «1 in = 2,54 cm» con su símbolo</text>
+        <text x="430" y="998" text-anchor="middle" class="dg-texto-suave">y guarda la conversión (máx. 10)</text>
+        <line x1="430" y1="1008" x2="430" y2="1044" class="dg-flecha" marker-end="url(#flecha)"/>
+
+        <!-- 9 · Decisión: ¿otra conversión? -->
+        <polygon points="430,1048 585,1113 430,1178 275,1113" class="dg-decision"/>
+        <text x="430" y="1105" text-anchor="middle" class="dg-texto">¿Otra</text>
+        <text x="430" y="1125" text-anchor="middle" class="dg-texto">conversión?</text>
+
+        <!-- Rama Sí → nueva conversión -->
+        <line x1="585" y1="1113" x2="622" y2="1113" class="dg-flecha" marker-end="url(#flecha)"/>
+        <text x="603" y="1101" text-anchor="middle" class="dg-si">Sí</text>
+        <rect x="625" y="1064" width="275" height="100" rx="10" class="dg-nueva"/>
+        <text x="762" y="1092" text-anchor="middle" class="dg-nueva-titulo">«Nueva conversión»</text>
+        <text x="762" y="1114" text-anchor="middle" class="dg-nueva-texto">limpia valor, unidades y mensajes</text>
+        <text x="762" y="1136" text-anchor="middle" class="dg-nueva-texto">el formulario sigue funcionando</text>
+
+        <!-- Rama No ↓ -->
+        <line x1="430" y1="1178" x2="430" y2="1214" class="dg-flecha" marker-end="url(#flecha)"/>
+        <text x="446" y="1201" class="dg-no">No</text>
+
+        <!-- FIN -->
+        <rect x="300" y="1218" width="260" height="44" rx="22" class="dg-pill"/>
+        <text x="430" y="1245" text-anchor="middle" class="dg-pill-texto">FIN</text>
+
+        <!-- Bucles de retorno (punteados) -->
+        <path d="M 762 666 C 880 520, 830 425, 692 396" class="dg-bucle" marker-end="url(#flechaGris)"/>
+        <text x="846" y="498" text-anchor="middle" class="dg-bucle-texto">corregir y</text>
+        <text x="846" y="514" text-anchor="middle" class="dg-bucle-texto">reintentar</text>
+        <path d="M 762 1064 C 912 820, 908 460, 692 405" class="dg-bucle" marker-end="url(#flechaGris)"/>
+        <text x="800" y="820" text-anchor="middle" class="dg-bucle-texto">nueva conversión</text>
+      </svg>
+
+      <p class="diagrama-nota">El diagrama se adapta al ancho de la pantalla (celular o computador). También lo puedes ver como texto <strong>Mermaid</strong> en el README del repositorio.</p>
+    </div>
+  </section>
+
   <!-- ===== Fórmulas (material de apoyo, sin JavaScript) ===== -->
   <section class="contenedor bloque-formula">
     <details class="tarjeta detalles-formula">
@@ -119,12 +253,25 @@
       <div class="detalles-contenido">
         <p><strong>Magnitudes lineales</strong> (longitud, área, volumen, masa y tiempo): se lleva el valor a la unidad base del SI y luego a la unidad destino.</p>
         <p class="formula">resultado = valor × factor(origen) ÷ factor(destino)</p>
+        <p><strong>Ejemplo lineal:</strong> 10 ft → cm = 10 × 0,3048 ÷ 0,01 = <strong>304,8 cm</strong></p>
         <p><strong>Temperatura</strong> (no es proporcional, se calcula pasando siempre por grados Celsius):</p>
         <ul>
           <li><strong>Hacia °C:</strong> desde °F → (°F − 32) × 5/9 &nbsp;·&nbsp; desde K → K − 273,15 &nbsp;·&nbsp; desde °C → igual.</li>
           <li><strong>Desde °C:</strong> hacia °F → (°C × 9/5) + 32 &nbsp;·&nbsp; hacia K → °C + 273,15 &nbsp;·&nbsp; hacia °C → igual.</li>
         </ul>
+        <p><strong>Ejemplo temperatura:</strong> 100 °C → K = 100 + 273,15 = <strong>373,15 K</strong></p>
         <p>Si la unidad de origen y la de destino son la misma, el valor se devuelve sin cambios.</p>
+
+        <p><strong>Factores rápidos por magnitud</strong> (factor a la unidad base del SI; completo en el README):</p>
+        <ul class="lista-factores">
+          <li><strong>Longitud</strong> (base m): mm 0,001 · cm 0,01 · m 1 · km 1000 · in 0,0254 · ft 0,3048</li>
+          <li><strong>Área</strong> (base m²): mm² 1×10⁻⁶ · cm² 1×10⁻⁴ · m² 1 · km² 1×10⁶ · in² 0,00064516 · ft² 0,09290304</li>
+          <li><strong>Volumen</strong> (base m³): cm³ 1×10⁻⁶ · mL 1×10⁻⁶ · L 0,001 · m³ 1 · gal 0,003785411784</li>
+          <li><strong>Masa</strong> (base kg): mg 1×10⁻⁶ · g 0,001 · kg 1 · lb 0,45359237</li>
+          <li><strong>Tiempo</strong> (base s): ms 0,001 · s 1 · min 60 · h 3600 · d 86400 · mes 2592000 · año 31536000</li>
+          <li><strong>Temperatura</strong>: caso especial, ver arriba (cero absoluto: −273,15 °C / −459,67 °F / 0 K)</li>
+        </ul>
+        <p class="ayuda">En tiempo se usa: d = día de 86 400 s · mes = 30 días (2 592 000 s) · año = 365 días (31 536 000 s), valores simplificados para la asignatura.</p>
       </div>
     </details>
   </section>

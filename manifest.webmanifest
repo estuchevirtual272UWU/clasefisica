@@ -1,0 +1,18 @@
+{
+  "name": "Convertidor de Unidades Físicas · ADSO",
+  "short_name": "Convertidor ADSO",
+  "description": "Convierte longitud, área, volumen, masa, tiempo y temperatura sin internet. Actividad Física aplicada al ADSO.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#f59e0b",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
