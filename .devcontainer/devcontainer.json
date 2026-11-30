@@ -1,0 +1,17 @@
+{
+  // Configuración de GitHub Codespaces para el Convertidor de Unidades ADSO.
+  // Al crear el codespace se levanta un servidor estático en el puerto 8000
+  // y la vista previa se abre sola en el navegador.
+  "name": "Convertidor de Unidades ADSO",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Convertidor de Unidades (index.html)",
+      "onAutoForward": "openPreview"
+    }
+  },
+  // Arranca (o reinicia) el servidor estático en cada apertura del codespace.
+  // python3 está incluido en la imagen universal; no requiere internet adicional.
+  "postStartCommand": "pkill -f 'http.server 8000' 2>/dev/null; nohup python3 -m http.server 8000 --bind 0.0.0.0 > /tmp/convertidor-http.log 2>&1 & echo 'Servidor del convertidor listo en el puerto 8000'"
+}

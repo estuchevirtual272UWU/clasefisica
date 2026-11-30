@@ -102,17 +102,39 @@ Todas se muestran **dentro de la página** (elemento con `role="alert"`), nunca 
 1. Clona o descarga el repositorio.
 2. Abre `index.html` con doble clic (funciona con el protocolo `file://`). No requiere internet ni servidor.
    - Opcional (revisión con servidor local): `python3 -m http.server 8000` y visita `http://localhost:8000/`.
+
+### 7.1 Abrir con GitHub Codespaces
+
+El repositorio incluye un entorno listo para **GitHub Codespaces** (`.devcontainer/devcontainer.json`): al iniciar el codespace se levanta automáticamente un servidor estático en el **puerto 8000** y la vista previa se abre sola.
+
+Pasos:
+
+1. Abre el repositorio en GitHub: <https://github.com/estuchevirtual272UWU/clasefisica>.
+2. Pulsa el botón verde **«<> Code»** → pestaña **Codespaces**.
+3. (Opcional) En *«Configure and create codespace on branch…»* elige la rama `arena/59e25e04-clasefisica`, luego pulsa **Create codespace**.
+4. Espera a que termine la configuración. El propio entorno arranca `python3 -m http.server 8000` y el puerto 8000 se reenvía y se abre como vista previa (`https://<tu-codespace>-8000.app.github.dev/`).
+   - Si la vista previa no se abre: ve a la pestaña **Ports** (junto a la terminal), busca el puerto **8000** y pulsa **«Open in Browser»** (icono de globo).
+   - Para ver las pruebas: cambia la URL a `https://<tu-codespace>-8000.app.github.dev/pruebas.html`.
+   - Si el servidor no arrancó, ejecútalo a mano en la terminal del codespace:
+     ```bash
+     python3 -m http.server 8000 --bind 0.0.0.0
+     ```
+     (sus mensajes quedan en `/tmp/convertidor-http.log`).
+
+> Codespaces requiere internet y una cuenta de GitHub (usa minutos gratuitos del plan personal). La página en sí sigue siendo 100 % offline: también puedes descargar el ZIP del repositorio (*Code → Download ZIP*) y hacer doble clic en `index.html`.
 3. Para probar: abre `pruebas.html` con doble clic. Todas las pruebas deben mostrar ✔.
 
 ### Estructura de archivos
 
 ```
 clasefisica/
-├── index.html     # Interfaz (formulario, historial, fórmulas) accesible y responsive
-├── styles.css     # Estilos: variables, grid responsive, foco visible, reduce-motion
-├── app.js         # Datos, núcleo de conversión (puro y testeable) e interfaz (DOM)
-├── pruebas.html   # Batería de casos de prueba con ✔ / ✘ (corre en el navegador)
-└── README.md      # Este documento
+├── index.html                # Interfaz (formulario, historial, fórmulas) accesible y responsive
+├── styles.css                # Estilos: variables, grid responsive, foco visible, reduce-motion
+├── app.js                    # Datos, núcleo de conversión (puro y testeable) e interfaz (DOM)
+├── pruebas.html              # Batería de casos de prueba con ✔ / ✘ (corre en el navegador)
+├── README.md                 # Este documento
+└── .devcontainer/
+    └── devcontainer.json     # Entorno de GitHub Codespaces (puerto 8000 + vista previa)
 ```
 
 ## 8. Tabla de magnitudes, unidades y factores (a la unidad base del SI)
