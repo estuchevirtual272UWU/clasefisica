@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convertidor de unidades físicas para la actividad «Física aplicada al ADSO»: convierte entre longitud, área, volumen, masa, tiempo y temperatura desde el navegador, sin conexión a internet.">
+  <title>Convertidor de Unidades Físicas · Física aplicada al ADSO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Cpath d='M14 42 L42 14 L50 22 L22 50 Z' fill='%23fbbf24'/%3E%3Cpath d='M24 40 L27.5 43.5 M30 34 L33.5 37.5 M36 28 L39.5 31.5 M42 22 L45.5 25.5' stroke='%231e293b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Enlace de salto para lectores de pantalla y teclado -->
+  <a class="enlace-saltar" href="#convertidor">Saltar al convertidor</a>
+
+  <!-- ===== Encabezado principal ===== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Icono de regla de cálculo">
+        <rect x="3" y="21" width="58" height="22" rx="4" transform="rotate(-18 32 32)" fill="#fbbf24" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M17 40.5 L20.2 45 M26 36 L29.2 40.5 M35 31.5 L38.2 36 M44 27 L47.2 31.5" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="encabezado-texto">
+        <h1>Convertidor de Unidades Físicas</h1>
+        <p>Física aplicada al ADSO · Longitud, área, volumen, masa, tiempo y temperatura</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Contenido principal: formulario + historial ===== -->
+  <main class="contenedor principal">
+
+    <!-- Formulario del convertidor -->
+    <section class="tarjeta tarjeta-formulario" id="convertidor" aria-labelledby="titulo-convertidor">
+      <h2 id="titulo-convertidor">Realizar conversión</h2>
+
+      <form id="formConvertidor" novalidate>
+        <!-- 1. Selector de magnitud -->
+        <div class="campo">
+          <label for="magnitud">Magnitud</label>
+          <select id="magnitud" name="magnitud" required>
+            <option value="longitud" selected>Longitud</option>
+            <option value="area">Área</option>
+            <option value="volumen">Volumen</option>
+            <option value="masa">Masa</option>
+            <option value="tiempo">Tiempo</option>
+            <option value="temperatura">Temperatura</option>
+          </select>
+        </div>
+
+        <!-- 2. Campo para el valor -->
+        <div class="campo">
+          <label for="valor">Valor a convertir</label>
+          <input type="text" id="valor" name="valor" inputmode="decimal" autocomplete="off"
+                 spellcheck="false" placeholder="Ej.: 2,5" aria-describedby="ayudaValor" required>
+          <small id="ayudaValor" class="ayuda">Acepta coma o punto decimal (2,5 o 2.5). Solo temperatura admite negativos.</small>
+        </div>
+
+        <!-- 3 y 6. Selectores de unidad de origen/destino + botón intercambiar -->
+        <fieldset class="campo-unidades">
+          <legend class="leyenda-unidades">Unidades</legend>
+          <div class="fila-unidades">
+            <div class="campo campo-unidad">
+              <label for="unidadOrigen">De (origen)</label>
+              <select id="unidadOrigen" name="unidadOrigen" required></select>
+            </div>
+
+            <button type="button" id="btnIntercambiar" class="btn-intercambiar"
+                    aria-label="Intercambiar unidades de origen y destino"
+                    title="Intercambiar unidades (origen ↔ destino)">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 4 3 8l4 4"/>
+                <path d="M3 8h18"/>
+                <path d="m17 20 4-4-4-4"/>
+                <path d="M21 16H3"/>
+              </svg>
+            </button>
+
+            <div class="campo campo-unidad">
+              <label for="unidadDestino">A (destino)</label>
+              <select id="unidadDestino" name="unidadDestino" required></select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Mensajes de error dentro de la página (nunca alert) -->
+        <p id="mensajeError" class="mensaje-error" role="alert" hidden></p>
+
+        <!-- Resultado con su símbolo -->
+        <div id="resultado" class="resultado" role="status" aria-live="polite" hidden>
+          <span class="resultado-etiqueta">Resultado</span>
+          <p id="resultadoTexto" class="resultado-texto"></p>
+        </div>
+
+        <!-- 4 y 5. Botones Convertir y Nueva conversión -->
+        <div class="acciones">
+          <button type="submit" class="btn btn-primario" id="btnConvertir">Convertir</button>
+          <button type="button" class="btn btn-secundario" id="btnNueva">Nueva conversión</button>
+        </div>
+        <p class="pista-teclado">Atajo: pulsa <kbd>Enter</kbd> dentro del campo «Valor» para convertir.</p>
+      </form>
+    </section>
+
+    <!-- Historial de las últimas 10 conversiones (solo memoria) -->
+    <aside class="tarjeta tarjeta-historial" aria-labelledby="titulo-historial">
+      <div class="historial-encabezado">
+        <h2 id="titulo-historial">Historial <span id="contadorHistorial" class="contador">0 / 10</span></h2>
+        <button type="button" id="btnBorrarHistorial" class="btn-enlace">Borrar historial</button>
+      </div>
+      <p id="historialVacio" class="historial-vacio">Aún no hay conversiones. Se guardan las últimas 10 (solo en memoria).</p>
+      <ol id="historialLista" class="historial-lista"></ol>
+    </aside>
+  </main>
+
+  <!-- ===== Fórmulas (material de apoyo, sin JavaScript) ===== -->
+  <section class="contenedor bloque-formula">
+    <details class="tarjeta detalles-formula">
+      <summary>¿Cómo se calcula? (fórmulas del convertidor)</summary>
+      <div class="detalles-contenido">
+        <p><strong>Magnitudes lineales</strong> (longitud, área, volumen, masa y tiempo): se lleva el valor a la unidad base del SI y luego a la unidad destino.</p>
+        <p class="formula">resultado = valor × factor(origen) ÷ factor(destino)</p>
+        <p><strong>Temperatura</strong> (no es proporcional, se calcula pasando siempre por grados Celsius):</p>
+        <ul>
+          <li><strong>Hacia °C:</strong> desde °F → (°F − 32) × 5/9 &nbsp;·&nbsp; desde K → K − 273,15 &nbsp;·&nbsp; desde °C → igual.</li>
+          <li><strong>Desde °C:</strong> hacia °F → (°C × 9/5) + 32 &nbsp;·&nbsp; hacia K → °C + 273,15 &nbsp;·&nbsp; hacia °C → igual.</li>
+        </ul>
+        <p>Si la unidad de origen y la de destino son la misma, el valor se devuelve sin cambios.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== Pie de página ===== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Actividad «Física aplicada al ADSO» · HTML + CSS + JavaScript puro, sin internet.</p>
+      <p><a class="enlace-pie" href="pruebas.html">Ejecutar los casos de prueba</a> · Factores exactos del SI (1 in = 0,0254 m)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
